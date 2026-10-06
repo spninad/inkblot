@@ -1,0 +1,60 @@
+---
+title: "A Home Brewing Guide"
+date: "October 2026"
+abstract: |
+  An illustrative guide to four variables that change a cup of coffee: grind size,
+  water temperature, brew ratio and contact time. All figures are made up to
+  demonstrate Inkblot's components.
+theme: "academic"
+---
+
+<Section number="1" title="Introduction" id="intro">
+
+<Subsection number="1.1" title="The goal" id="intro-goal">
+
+A good cup balances sweetness, acidity and bitterness. Changing one variable at a time
+makes it much easier to work out which one caused a difference.
+
+<Question>
+Which single adjustment improves a sour cup the most?
+</Question>
+
+</Subsection>
+
+<Subsection number="1.2" title="Four variables" id="intro-variables">
+
+<SummaryTable
+  caption={<><b>Table 1.</b> Variables and what to try (illustrative).</>}
+  rows={[
+    { id: 1, title: "Grind size", subtitle: "Finer grounds extract faster", href: "#s1", setting: "Burr grinder", outcome: "Largest effect" },
+    { id: 2, title: "Water temperature", subtitle: "Hotter water extracts more", href: "#s1", setting: "Kettle", outcome: "Moderate effect" },
+    { id: 3, title: "Brew ratio", subtitle: "Coffee to water by weight", href: "#s1", setting: "Scale", outcome: "Changes strength" }
+  ]}
+/>
+
+</Subsection>
+
+</Section>
+
+<Section number="2" title="Extraction" id="s1">
+
+<Equation math="\text{yield} = \frac{\text{beverage mass} \times \text{dissolved solids}}{\text{dry coffee mass}}" />
+
+<Aside title="A useful habit">
+Write down each brew. A short log beats memory.
+</Aside>
+
+<Figure id="fig-grind" title="Figure 1. Panel preference by grind size (illustrative).">
+  <DotPlot
+    rows={['Coarse', 'Medium', 'Medium-fine', 'Fine']}
+    x={{ min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], format: "percent" }}
+    series={[
+      { name: "Light roast", color: "--s0", values: [0.35, 0.55, 0.72, 0.6] },
+      { name: "Dark roast", color: "--s1", values: [0.6, 0.7, 0.55, 0.38] }
+    ]}
+    legend={true}
+    showDataTable={true}
+  />
+</Figure>
+
+</Section>
