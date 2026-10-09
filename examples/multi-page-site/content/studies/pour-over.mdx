@@ -1,0 +1,73 @@
+---
+title: "Pour-Over Basics"
+date: "October 2026"
+abstract: |
+  An illustrative report on dialling in a pour-over brew. It shows Inkblot's math,
+  charts and interactive 3D figure. All measurements are made up.
+theme: "academic"
+---
+
+<Section number="1" title="Introduction and Formulation">
+
+Extraction yield is the share of the dry coffee that ends up in the cup:
+
+<Equation
+  math="E = \frac{m_{\text{cup}} \cdot c}{m_{\text{dry}}}"
+  display={true}
+  caption="Yield from beverage mass, dissolved solids and dry coffee mass."
+/>
+
+A simple model treats extraction as approaching a maximum over contact time:
+
+<Equation
+  math="E(t) = E_{\max}\left(1 - e^{-kt}\right)"
+  display={true}
+  caption="The rate k rises with water temperature and finer grinds."
+/>
+
+<Aside type="note" title="Why grind matters">
+Smaller particles expose more surface area, so the same contact time extracts more.
+</Aside>
+
+</Section>
+
+<Section number="2" title="Interactive 3D Surface">
+
+<Plot3D
+  type="loss-surface"
+  title="Figure 1: Distance from the Target Cup"
+  subtitle="A surface over grind size and water temperature"
+  caption="Drag to rotate and scroll to zoom. Lower points are closer to the target cup."
+  height={440}
+/>
+
+</Section>
+
+<Section number="3" title="Results and Visualizations">
+
+### 3.1 Tasting scores
+
+<Slopegraph
+  title="Figure 2: Tasting score before and after adjusting the grind"
+  leftLabel="First brew"
+  rightLabel="Dialled in"
+  items={[
+    { label: "Light roast", leftVal: 0.62, rightVal: 0.91, highlight: true },
+    { label: "Medium roast", leftVal: 0.58, rightVal: 0.86, highlight: true },
+    { label: "Dark roast", leftVal: 0.55, rightVal: 0.71 }
+  ]}
+/>
+
+### 3.2 Repeat batches
+
+<SmallMultiples
+  title="Figure 3: Distance from target over successive brews"
+  yMin={0.0}
+  yMax={3.0}
+  panels={[
+    { title: "Batch 1", subtitle: "Light", data: [2.8, 2.0, 1.3, 0.7, 0.4, 0.2], highlight: true },
+    { title: "Batch 2", subtitle: "Medium", data: [2.6, 1.9, 1.4, 0.9, 0.5, 0.3] }
+  ]}
+/>
+
+</Section>

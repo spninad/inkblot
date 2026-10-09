@@ -191,6 +191,78 @@ Container for SVG workflow and architecture diagrams with pre-styled arrow marke
 
 ---
 
+### `<Sparkline>`
+Word-sized inline trend graphic designed following Edward Tufte's principles. Embeds seamlessly into paragraphs or table cells.
+
+```mdx
+<Sparkline
+  data={[3.0, 2.2, 1.5, 1.0, 0.6, 0.3, 0.2]}
+  color="--s1"
+  highlightLast={true}
+  width={64}
+  height={16}
+/>
+```
+
+---
+
+### `<Slopegraph>`
+Paired before/after comparison graphic with direct data labels and tabular numbers, maximizing the data-ink ratio.
+
+```mdx
+<Slopegraph
+  title="Figure 2: Score Lift from Adjusting the Grind"
+  leftLabel="First Brew"
+  rightLabel="Dialled in"
+  items={[
+    { label: "Light roast", leftVal: 0.60, rightVal: 0.90, highlight: true },
+    { label: "Medium roast", leftVal: 0.50, rightVal: 0.80, highlight: true },
+    { label: "Dark roast", leftVal: 0.40, rightVal: 0.70 }
+  ]}
+/>
+```
+
+---
+
+### `<SmallMultiples>`
+Multi-panel micro-chart grid sharing identical axis bounds, allowing instant visual comparison across seeds, layers, or hyperparameter sweeps.
+
+```mdx
+<SmallMultiples
+  title="Figure 3: Batch Consistency across Initializations"
+  yMin={0.0}
+  yMax={3.0}
+  panels={[
+    { title: "Batch 1", subtitle: "Light", data: [2.5, 2.0, 1.5, 1.0, 0.5, 0.3], highlight: true },
+    { title: "Batch 2", subtitle: "Medium", data: [2.7, 2.1, 1.6, 1.1, 0.7, 0.4] }
+  ]}
+/>
+```
+
+---
+
+### `<Plot3D>`
+Interactive 3D WebGL visualization container powered by Three.js with pointer drag orbit, mouse wheel zoom, and auto-rotation toggle.
+
+| Prop | Type | Description |
+| :--- | :--- | :--- |
+| `type` | `'loss-surface' \| 'latent-manifold'` | 3D scientific visualization mode. |
+| `title` | `string` | Figure title. |
+| `subtitle` | `string` | Secondary header text. |
+| `caption` | `string` | Accessible caption below figure. |
+| `height` | `number` | Canvas viewport height in pixels (default: `420`). |
+
+```mdx
+<Plot3D
+  type="loss-surface"
+  title="Figure 1: Distance from the Target Cup"
+  caption="Drag to orbit; scroll to zoom. The green path shows the best adjustments."
+  height={440}
+/>
+```
+
+---
+
 ## Interactive Primitives
 
 ### `<Question>`
