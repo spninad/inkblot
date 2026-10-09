@@ -1,0 +1,70 @@
+---
+title: "Coffee Brewing Notes"
+date: "October 2026"
+abstract: |
+  A small example site about brewing coffee at home. It exists to demonstrate
+  Inkblot, so every number in it is made up.
+---
+
+<Section number="1" title="Flavor Map">
+
+The figure below groups tasting notes into three families.
+
+<Plot3D
+  type="latent-manifold"
+  title="Figure 1: Three Families of Tasting Notes"
+  subtitle="An interactive point cloud"
+  caption="Drag to rotate and scroll to zoom. Blue points are fruity notes, orange are nutty and green are floral."
+  height={420}
+/>
+
+</Section>
+
+<Section number="2" title="Report Index">
+
+<div className="tablewrap">
+<table className="sumtable">
+  <thead>
+    <tr>
+      <th style={{ width: '32px' }}>#</th>
+      <th>Report</th>
+      <th>Topic</th>
+      <th>Main point</th>
+      <th style={{ textAlign: 'center' }}>Trend</th>
+      <th className="num">Read</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><a href="/studies/pour-over" style={{ color: 'var(--ink)', fontWeight: 600, textDecoration: 'none' }}>Pour-Over Basics</a></td>
+      <td>Technique</td>
+      <td>Grind first, then temperature</td>
+      <td style={{ textAlign: 'center' }}><Sparkline data={[3.2, 2.4, 1.6, 0.9, 0.4]} color="--s1" highlightLast={true} /></td>
+      <td className="num"><a href="/studies/pour-over" className="tlink">Report →</a></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><a href="/studies/water" style={{ color: 'var(--ink)', fontWeight: 600, textDecoration: 'none' }}>Water and Temperature</a></td>
+      <td>Ingredients</td>
+      <td>Very soft water tastes flat</td>
+      <td style={{ textAlign: 'center' }}><Sparkline data={[2.8, 2.1, 1.8, 1.3, 0.8]} color="--s2" highlightLast={true} /></td>
+      <td className="num"><a href="/studies/water" className="tlink">Report →</a></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><a href="/studies/study-1" style={{ color: 'var(--ink)', fontWeight: 600, textDecoration: 'none' }}>Grind Size and Extraction</a></td>
+      <td>Equipment</td>
+      <td>Consistency matters most</td>
+      <td style={{ textAlign: 'center' }}><Sparkline data={[4.1, 3.2, 2.5, 1.9, 1.4]} color="--ink-2" highlightLast={true} /></td>
+      <td className="num"><a href="/studies/study-1" className="tlink">Report →</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<Aside type="tip" title="Finding things">
+Use the search box in the header to jump to any section or figure.
+</Aside>
+
+</Section>

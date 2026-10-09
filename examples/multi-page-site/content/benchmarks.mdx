@@ -1,0 +1,23 @@
+---
+title: "Brewer Benchmarks"
+date: "October 2026"
+abstract: |
+  Time against cup quality for common home brewers, with made-up scores.
+---
+
+<Section number="1" title="Time and Quality">
+
+<Figure id="fig-frontier" title="Figure 1. Time saved against score.">
+  <XYPlot
+    x={{ min: 0, max: 70, ticks: [0, 20, 40, 60], format: "percent", label: "Time saved" }}
+    y={{ min: 0, max: 100, ticks: [0, 25, 50, 75, 100], format: "percent", label: "Cup score" }}
+    points={[
+      { x: 0, y: 92, name: "Pour-over", label: "pour-over" },
+      { x: 30, y: 81, name: "French press", label: "press" },
+      { x: 60, y: 66, name: "Drip machine", label: "drip" }
+    ]}
+    showDataTable={true}
+  />
+</Figure>
+
+</Section>

@@ -1,0 +1,31 @@
+---
+title: "Study 1: Grind Size and Extraction"
+date: "October 2026"
+abstract: |
+  An illustrative comparison of four grind settings for two brewing methods.
+---
+
+<Section number="1" title="Introduction">
+
+<Question>
+Does a finer grind improve the cup for every brewing method?
+</Question>
+
+<Aside title="Key Finding">
+In this made-up data, pour-over benefits from a finer grind and French press does not.
+</Aside>
+
+<Figure id="fig-study1" title="Figure 1. Preference by grind setting.">
+  <DotPlot
+    rows={['Coarse', 'Medium', 'Medium-fine', 'Fine']}
+    x={{ min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], format: "percent" }}
+    series={[
+      { name: "French press", color: "--s0", values: [0.82, 0.68, 0.45, 0.22] },
+      { name: "Pour-over", color: "--s1", values: [0.3, 0.55, 0.78, 0.64] }
+    ]}
+    legend={true}
+    showDataTable={true}
+  />
+</Figure>
+
+</Section>
