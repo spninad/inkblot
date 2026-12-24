@@ -16,6 +16,17 @@ If no command is provided, `inkblot <input>` defaults to `inkblot build <input>`
 
 ## Commands
 
+### `inkblot serve`
+
+Browses and previews any directory, with no configuration. See [Directory preview](./serve.md).
+
+```bash
+inkblot serve [directory] [--port 8000] [--host 127.0.0.1] [--open] [--edit]
+              [--no-watch] [--no-scripts] [--hidden] [--theme <name>]
+```
+
+---
+
 ### `inkblot build`
 
 Builds a static scientific report from an MDX document.

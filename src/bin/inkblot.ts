@@ -4,6 +4,7 @@ import path from 'node:path';
 import { Command } from 'commander';
 import { runBuild } from '../cli/build.js';
 import { runDev } from '../cli/dev.js';
+import { runServe } from '../cli/serve.js';
 import { buildSite } from '../site/build.js';
 import { devSite } from '../site/dev.js';
 import { serveSite } from '../site/serve.js';
@@ -132,6 +133,32 @@ siteCommand
     });
   });
 
+// 4. Zero-configuration directory preview
+program
+  .command('serve')
+  .description('Browse and preview any directory in the browser')
+  .argument('[directory]', 'Directory to serve (default: current directory)', '.')
+  .option('-p, --port <port>', 'Port (default: 8000, or the next free one)', parsePort)
+  .option('--host <host>', 'Interface to bind (default: 127.0.0.1)')
+  .option('-o, --open', 'Open the explorer in a browser', false)
+  .option('--no-watch', 'Do not refresh previews when files change')
+  .option('--edit', 'Enable the source and Markdown/MDX editors, with saving', false)
+  .option('--no-scripts', 'Disable scripts in previewed files (for untrusted directories)')
+  .option('--hidden', 'Include dotfiles and dot-directories', false)
+  .option('-t, --theme <theme>', 'Theme for the explorer and documents')
+  .action((directory, options) => {
+    runServe({ directory, ...options });
+  });
+
+function parsePort(value: string): number {
+  const port = Number(value);
+  if (!/^\d+$/.test(value) || port > 65535) {
+    console.error(`\n❌ Error: Invalid port: ${value}\n`);
+    process.exit(1);
+  }
+  return port;
+}
+
 // Direct invocation without subcommand
 if (
   process.argv.length === 3 &&
@@ -139,6 +166,7 @@ if (
   process.argv[2] !== 'build' &&
   process.argv[2] !== 'dev' &&
   process.argv[2] !== 'site' &&
+  process.argv[2] !== 'serve' &&
   process.argv[2] !== 'help'
 ) {
   const inputFile = process.argv[2];

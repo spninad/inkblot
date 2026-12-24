@@ -57,6 +57,22 @@ export async function buildAssets() {
     target: 'es2022',
     define: { 'process.env.NODE_ENV': '"production"' },
   });
+  // The `inkblot serve` explorer and its sandboxed document runtime.
+  await esbuild.build({
+    entryPoints: {
+      app: 'src/serve/client/app.tsx',
+      document: 'src/serve/client/document.tsx',
+    },
+    outdir: 'dist/serve',
+    bundle: true,
+    minify: true,
+    platform: 'browser',
+    format: 'iife',
+    target: 'es2022',
+    define: { 'process.env.NODE_ENV': '"production"' },
+  });
+  for (const name of ['app.css', 'document.css', 'highlight.css'])
+    await fs.copyFile(`src/serve/client/${name}`, `dist/serve/${name}`);
   const browser = await fs.readFile('dist/interactive.js');
   console.log(`Inkblot browser bundle: ${browser.length} bytes (${gzipSync(browser).length} gzip)`);
   const client = await read('dist/client.js');

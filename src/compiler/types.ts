@@ -28,6 +28,10 @@ export interface CompileReportOptions {
   remarkPlugins?: PluggableList;
   rehypePlugins?: PluggableList;
   development?: boolean;
+  /** `md` parses plain Markdown: no JSX or expressions, raw HTML kept as inert elements. */
+  format?: 'mdx' | 'md';
+  /** Refuse front matter that executes code (`---js`). Set this for untrusted sources. */
+  untrusted?: boolean;
 }
 
 export interface CompiledReport {

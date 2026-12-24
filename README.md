@@ -44,6 +44,13 @@ Requires Node.js 18 or newer.
 
 ## Quickstart
 
+### Preview any directory
+```bash
+inkblot serve ./results          # browse reports, HTML, plots, CSVs and source
+inkblot serve . --edit --open    # with source and live Markdown/MDX editors
+```
+See [Directory preview](./docs/serve.md).
+
 ### 1. Single Report
 ```bash
 # Build standalone single-file HTML report
@@ -113,6 +120,7 @@ Full documentation is available in the [`docs/`](./docs) directory:
 
 - [Quickstart Guide](./docs/quickstart.md)
 - [CLI Reference](./docs/cli.md)
+- [Directory Preview (`inkblot serve`)](./docs/serve.md)
 - [Programmatic API (Next.js / React)](./docs/api.md)
 - [Scientific MDX Component Catalog](./docs/components.md)
 - [Theme Engine & Styling](./docs/themes.md)

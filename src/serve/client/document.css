@@ -1,0 +1,5 @@
+html.inkblot-root, html.inkblot-root body { margin: 0; background: var(--bg); color: var(--ink); }
+.inkblot-root .inkblot-main img, .inkblot-root .inkblot-main video { max-width: 100%; height: auto; }
+.inkblot-root pre code.hljs { background: transparent; padding: 0; }
+.inkblot-root .document-failure { max-width: 860px; margin: 0 auto; padding: 24px; }
+.inkblot-root .document-failure pre { overflow: auto; font: 13px/1.6 var(--mono); }

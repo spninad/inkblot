@@ -1,0 +1,23 @@
+/* Syntax colors follow the active theme, in light and dark. */
+.inkblot-root .hljs-comment,
+.inkblot-root .hljs-quote,
+.inkblot-root .hljs-meta { color: var(--muted); font-style: italic; }
+.inkblot-root .hljs-keyword,
+.inkblot-root .hljs-selector-tag,
+.inkblot-root .hljs-literal,
+.inkblot-root .hljs-built_in,
+.inkblot-root .hljs-name { color: var(--ib-chart-1); }
+.inkblot-root .hljs-string,
+.inkblot-root .hljs-regexp,
+.inkblot-root .hljs-addition { color: var(--ib-chart-2); }
+.inkblot-root .hljs-number,
+.inkblot-root .hljs-symbol,
+.inkblot-root .hljs-attr,
+.inkblot-root .hljs-attribute,
+.inkblot-root .hljs-variable { color: var(--ib-chart-3); }
+.inkblot-root .hljs-title,
+.inkblot-root .hljs-section,
+.inkblot-root .hljs-type { color: var(--accent); font-weight: 600; }
+.inkblot-root .hljs-deletion { color: var(--ib-destructive); }
+.inkblot-root .hljs-emphasis { font-style: italic; }
+.inkblot-root .hljs-strong { font-weight: 700; }
