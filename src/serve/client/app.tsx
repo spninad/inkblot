@@ -195,6 +195,49 @@ function Directory({ path }: { path: string }) {
   );
 }
 
+/** Says what is missing, and lists the closest folder that does exist. */
+function NotFound({ path, message }: { path: string; message: string }) {
+  const [parent, setParent] = React.useState<string>();
+  React.useEffect(() => {
+    let stale = false;
+    setParent(undefined);
+    (async () => {
+      const parts = path.split('/');
+      while (parts.length && !stale) {
+        parts.pop();
+        const candidate = parts.join('/');
+        const info = await api<FileInfo>(`info${query(candidate)}`).catch(() => null);
+        if (info?.type === 'dir') {
+          if (!stale) setParent(candidate);
+          return;
+        }
+      }
+    })();
+    return () => void (stale = true);
+  }, [path]);
+  const folder = parent ? parent : config.name;
+  return (
+    <>
+      <div className="fallback not-found">
+        <h2>{message === 'Not found' ? '404 · Not found' : message}</h2>
+        <p>
+          <code>{path}</code>
+        </p>
+        {parent !== undefined && (
+          <p>
+            Here is what is in{' '}
+            <a href={viewUrl(parent, true)} data-nav>
+              {folder}
+            </a>
+            . This page opens by itself if the file appears.
+          </p>
+        )}
+      </div>
+      {parent !== undefined && <Directory key={parent} path={parent} />}
+    </>
+  );
+}
+
 /** Metadata for the current path, refreshed when it or anything it loaded changes. */
 function useFile(path: string) {
   const [state, setState] = React.useState<{ path: string; info?: FileInfo; error?: string }>();
@@ -445,10 +488,7 @@ function App() {
       </aside>
       <main className="pane">
         {error ? (
-          <div className="fallback">
-            <h2>{error}</h2>
-            <p>{at.path}</p>
-          </div>
+          <NotFound path={at.path} message={error} />
         ) : !info ? (
           <p className="notice">Loading…</p>
         ) : dir ? (

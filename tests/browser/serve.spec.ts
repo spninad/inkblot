@@ -61,6 +61,18 @@ test('tree, breadcrumbs, search and browser history', async ({ page }) => {
   await expect(page.locator('.media img')).toBeVisible();
 });
 
+test('plain paths work, and a missing page lists its nearest folder', async ({ page }) => {
+  await page.goto(`${base}/viz/index.html`);
+  await expect(page).toHaveURL(`${base}/view/viz/index.html`);
+  await expect(frame(page).locator('h1')).toHaveText('Interactive chart');
+  const response = await page.goto(`${base}/reports/missing/page.html`);
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole('heading', { name: 'Not found' })).toBeVisible();
+  await expect(page.locator('.directory')).toContainText('figures.mdx');
+  await page.locator('.directory').getByRole('link', { name: 'figures.mdx' }).click();
+  await expect(page).toHaveURL(`${base}/view/reports/figures.mdx`);
+});
+
 test('deep links with unusual names', async ({ page }) => {
   await page.goto(`${base}/view/${encodeURIComponent('a folder')}/${encodeURIComponent('名前 #1?.md')}`);
   await expect(frame(page).getByRole('heading', { name: 'Unusual name' })).toBeVisible();

@@ -99,6 +99,17 @@ function send(res: http.ServerResponse, status: number, type: string, body: stri
 const json = (res: http.ServerResponse, value: unknown, status = 200) =>
   send(res, status, MIME.json, JSON.stringify(value));
 
+/** For a browser tab pointed at a file URL that no longer resolves. */
+function errorPage(status: number, message: string): string {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${status} · Inkblot</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;display:grid;place-content:center;min-height:90vh;margin:0;padding:24px;text-align:center}h1{font-size:48px;margin:0;opacity:.35}a{color:inherit}</style></head>
+<body><h1>${status}</h1><p>${escapeHtml(message)}</p><p><a href="/" target="_top">Browse files</a></p></body></html>`;
+}
+
+const wantsPage = (req: http.IncomingMessage) => String(req.headers.accept).includes('text/html');
+
 export async function createPreviewServer(options: ServeOptions = {}): Promise<PreviewServer> {
   const files = new FsRoot(options.directory || '.', options.hidden);
   const host = options.host || '127.0.0.1';
@@ -227,7 +238,7 @@ ${getFontHeadTags(name)}
   /** A file from the served directory: untrusted content. */
   async function raw(req: http.IncomingMessage, res: http.ServerResponse, url: URL, rel: string) {
     let found = await files.resolve(rel);
-    const navigation = String(req.headers.accept).includes('text/html') && !url.searchParams.has('raw');
+    const navigation = wantsPage(req) && !url.searchParams.has('raw');
     if (found.stat.isDirectory()) {
       if (!url.pathname.endsWith('/')) {
         res.writeHead(302, { Location: `${url.pathname}/${url.search}` });
@@ -400,11 +411,25 @@ ${getFontHeadTags(name)}
         return send(res, 200, MIME[font[2]], await fs.promises.readFile(path.join(katexFonts, font[1])));
       throw new FsError(404, 'Not found');
     }
-    if (pathname === '/' || pathname === '/view' || pathname.startsWith('/view/')) {
+    const shell = (status: number) => {
       res.setHeader('Content-Security-Policy', "frame-ancestors 'none'; object-src 'none'; base-uri 'none'");
-      return send(res, 200, MIME.html, appShell());
-    }
-    throw new FsError(404, 'Not found');
+      return send(res, status, MIME.html, appShell());
+    };
+    const statusOf = (rel: string) =>
+      files.resolve(rel).then(
+        () => 200,
+        (error) => (error instanceof FsError ? error.status : 500),
+      );
+    if (pathname === '/' || pathname === '/view') return shell(200);
+    if (pathname.startsWith('/view/')) return shell(await statusOf(pathname.slice('/view/'.length)));
+    if (pathname.startsWith('/_inkblot/') || !wantsPage(req)) throw new FsError(404, 'Not found');
+    // A path typed as for any static file server: send it to its page in the explorer.
+    const found = await files.resolve(pathname.slice(1)).catch(() => null);
+    if (!found) return shell(await statusOf(pathname.slice(1)));
+    const encoded = found.rel.split('/').map(encodeURIComponent).join('/');
+    const slash = found.stat.isDirectory() && encoded ? '/' : '';
+    res.writeHead(302, { Location: `/view/${encoded}${slash}${url.search}` });
+    res.end();
   }
 
   const server = http.createServer((req, res) => {
@@ -413,6 +438,8 @@ ${getFontHeadTags(name)}
       if (status === 500) console.error(error);
       if (res.headersSent) return res.destroy();
       const message = status === 500 ? 'Internal error' : error instanceof FsError ? error.message : 'Not found';
+      if (wantsPage(req) && !req.url?.startsWith('/_inkblot/api/'))
+        return send(res, status, MIME.html, errorPage(status, message));
       json(res, { error: message }, status);
     });
   });

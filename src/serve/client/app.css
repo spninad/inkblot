@@ -86,3 +86,5 @@ html.inkblot-root, html.inkblot-root body { margin: 0; height: 100%; overflow: h
 .inkblot-root .app-header a:hover { color: var(--ink); }
 /* Weight or slant changes would move highlighted glyphs out from under the caret. */
 .inkblot-root .source-editor .source-code .hljs, .inkblot-root .source-editor .source-code .hljs * { font-weight: 400; font-style: normal; }
+.inkblot-root .not-found { margin: 0 auto; padding-bottom: 8px; overflow-wrap: anywhere; }
+.inkblot-root .not-found a { color: inherit; }

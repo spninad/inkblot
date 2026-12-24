@@ -50,6 +50,9 @@ just as with any local web server. On a shared host, serve only what they may re
 Press `/` to search filenames. Search walks the tree when you type, so nothing is indexed at startup.
 It skips `node_modules`, virtual environments and symlinked directories.
 
+Plain paths, as you would type them for any static file server, redirect to the file's page.
+A missing path shows a 404 page listing the nearest folder that exists.
+
 Every file has its own URL (`/view/path/to/file`), so links can be shared over the same tunnel,
 opened in new tabs and navigated with back and forward.
 

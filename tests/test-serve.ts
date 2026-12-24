@@ -92,6 +92,30 @@ await test('refuses traversal, symlink escapes, hidden files and FIFOs', async (
   }
 });
 
+await test('redirects plain paths to the explorer, and answers 404 with a page', async () => {
+  const to = async (target: string) => (await request(port, target, navigate)).headers.location;
+  assert.equal(await to('/viz/index.html'), '/view/viz/index.html');
+  assert.equal(await to('/reports'), '/view/reports/');
+  assert.equal(await to('/results.csv?source=1'), '/view/results.csv?source=1');
+  assert.equal(await to(encodeURI('/a folder/名前 ') + '%231%3F.md'), `/view/${encodeURIComponent('a folder')}/${encodeURIComponent('名前 #1?.md')}`);
+  for (const target of ['/nope.html', '/view/nope.html', '/reports/nope/deep']) {
+    const res = await request(port, target, navigate);
+    assert.equal(res.status, 404, target);
+    assert.match(res.text, /id="inkblot-config"/);
+  }
+  for (const target of ['/.env', '/escape.txt', '/%2e%2e/secret.txt']) {
+    const res = await request(port, target, navigate);
+    assert.ok(!res.headers.location, target);
+    assert.ok([403, 404].includes(res.status), `${target} -> ${res.status}`);
+    assert.doesNotMatch(res.text, /OUTSIDE|HIDDEN/);
+  }
+  // Scripts and stylesheets must not be answered with a page.
+  assert.equal((await request(port, '/viz/app.js')).status, 404);
+  const broken = await request(port, `${raw}nope.html`, navigate);
+  assert.equal(broken.status, 404);
+  assert.match(broken.headers['content-type']!, /text\/html/);
+});
+
 await test('rejects unexpected Host headers and unknown tokens', async () => {
   const rebound = await request(port, '/', { headers: { host: 'attacker.example' } });
   assert.equal(rebound.status, 403);
